@@ -1,0 +1,4 @@
+Startup for the backend:
+    source CS348/bin/activate
+    deactivate
+   
