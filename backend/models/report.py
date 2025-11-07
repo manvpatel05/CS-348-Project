@@ -18,8 +18,8 @@ class Report(db.Model):
     # Relationships
     matches = db.relationship('Match', backref='report', lazy=True, cascade='all, delete-orphan')
 
-    def to_dict(self):
-        return {
+    def to_dict(self, include_item=True, include_user=False):
+        result = {
             'report_id': self.report_id,
             'user_id': self.user_id,
             'item_id': self.item_id,
@@ -30,3 +30,19 @@ class Report(db.Model):
             'image_url': self.image_url,
             'created_at': self.created_at.isoformat()
         }
+
+        # Include item details
+        if include_item and self.item:
+            result['item'] = self.item.to_dict()
+
+        # Include user details (for contact info when needed)
+        if include_user and self.user:
+            result['user'] = {
+                'id': self.user.id,
+                'first_name': self.user.first_name,
+                'last_name': self.user.last_name,
+                'username': self.user.username,
+                'email': self.user.email
+            }
+
+        return result

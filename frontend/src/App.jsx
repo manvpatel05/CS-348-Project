@@ -1,42 +1,60 @@
-import { useState } from 'react'
-import Auth from './components/Auth'
-import './App.css'
+import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Auth from './components/Auth';
+import Layout from './components/Layout';
+import BrowseItems from './pages/BrowseItems';
+import ReportItem from './pages/ReportItem';
+import MyReports from './pages/MyReports';
+import Matches from './pages/Matches';
+import Account from './pages/Account';
+import './App.css';
 
 function App() {
-  const [user, setUser] = useState(null)
+  // Initialize user from localStorage if available
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  // Save user to localStorage whenever it changes
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem('user', JSON.stringify(user));
+    } else {
+      localStorage.removeItem('user');
+    }
+  }, [user]);
 
   const handleLogin = (userData) => {
-    setUser(userData)
-  }
+    setUser(userData);
+  };
 
   const handleLogout = () => {
-    setUser(null)
-  }
+    setUser(null);
+  };
+
+  const handleUserUpdate = (updatedUser) => {
+    setUser(updatedUser);
+  };
 
   if (!user) {
-    return <Auth onLogin={handleLogin} />
+    return <Auth onLogin={handleLogin} />;
   }
 
   return (
-    <div className="app-container">
-      <header className="app-header">
-        <h1>Welcome, {user.first_name} {user.last_name}!</h1>
-        <button onClick={handleLogout} className="logout-btn">
-          Logout
-        </button>
-      </header>
-
-      <main className="app-main">
-        <div className="user-info">
-          <h2>Your Profile</h2>
-          <p><strong>Name:</strong> {user.first_name} {user.last_name}</p>
-          <p><strong>Username:</strong> {user.username}</p>
-          <p><strong>Email:</strong> {user.email}</p>
-          <p><strong>Account Created:</strong> {new Date(user.created_at).toLocaleDateString()}</p>
-        </div>
-      </main>
-    </div>
-  )
+    <Router>
+      <Layout user={user} onLogout={handleLogout}>
+        <Routes>
+          <Route path="/" element={<BrowseItems type="lost" user={user} />} />
+          <Route path="/found" element={<BrowseItems type="found" user={user} />} />
+          <Route path="/report" element={<ReportItem user={user} />} />
+          <Route path="/my-reports" element={<MyReports user={user} />} />
+          <Route path="/matches" element={<Matches user={user} />} />
+          <Route path="/account" element={<Account user={user} onUserUpdate={handleUserUpdate} />} />
+        </Routes>
+      </Layout>
+    </Router>
+  );
 }
 
-export default App
+export default App;
