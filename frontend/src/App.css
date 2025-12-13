@@ -1,18 +1,18 @@
 .app-container {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: #f5f5f5;
   display: flex;
   flex-direction: column;
 }
 
 .app-header {
-  background: white;
+  background: #000000;
   padding: 20px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  border-bottom: 1px solid #e8e8e8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-bottom: 3px solid #CFB991;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -20,7 +20,7 @@
 
 .app-header h1 {
   margin: 0;
-  color: #1a1a1a;
+  color: #CFB991;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -28,9 +28,9 @@
 
 .logout-btn {
   padding: 10px 20px;
-  background: white;
-  color: #667eea;
-  border: 1.5px solid #667eea;
+  background: #CFB991;
+  color: #000000;
+  border: 1.5px solid #CFB991;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
@@ -40,10 +40,11 @@
 }
 
 .logout-btn:hover {
-  background: #667eea;
-  color: white;
+  background: #b8a57d;
+  border-color: #b8a57d;
+  color: #000000;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+  box-shadow: 0 4px 12px rgba(207, 185, 145, 0.4);
 }
 
 .logout-btn:active {
@@ -73,12 +74,12 @@
 
 .user-info h2 {
   margin-top: 0;
-  color: #1a1a1a;
+  color: #000000;
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 28px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid #CFB991;
   letter-spacing: -0.5px;
 }
 
@@ -96,7 +97,7 @@
 }
 
 .user-info strong {
-  color: #1a1a1a;
+  color: #000000;
   font-weight: 600;
   display: inline-block;
   min-width: 160px;

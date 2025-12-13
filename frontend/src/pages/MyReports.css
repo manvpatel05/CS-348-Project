@@ -6,7 +6,7 @@
 .my-reports-page h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  color: #2d3748;
+  color: #000000;
 }
 
 .reports-header {
@@ -39,14 +39,14 @@
 }
 
 .filter-tabs button:hover {
-  border-color: #667eea;
+  border-color: #CFB991;
   background: #f7fafc;
 }
 
 .filter-tabs button.active {
-  background: #667eea;
+  background: #CFB991;
   color: white;
-  border-color: #667eea;
+  border-color: #CFB991;
 }
 
 .reports-list {
@@ -98,7 +98,7 @@
 
 .report-header-info h3 {
   margin: 0;
-  color: #2d3748;
+  color: #000000;
   font-size: 1.25rem;
 }
 
@@ -133,7 +133,7 @@
 }
 
 .detail strong {
-  color: #2d3748;
+  color: #000000;
 }
 
 .report-description {
@@ -160,7 +160,7 @@
 
 .status-select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #CFB991;
 }
 
 .delete-btn {
@@ -189,7 +189,7 @@
 
 .no-reports h3 {
   margin: 0 0 0.5rem 0;
-  color: #2d3748;
+  color: #000000;
 }
 
 .no-reports p {
@@ -208,7 +208,7 @@
 
 .analytics-section h2 {
   margin: 0 0 1.5rem 0;
-  color: #2d3748;
+  color: #000000;
 }
 
 .analytics-grid {
@@ -219,7 +219,7 @@
 }
 
 .analytics-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #CFB991 0%, #b8a57d 100%);
   color: white;
   border-radius: 12px;
   padding: 1.5rem;
@@ -269,7 +269,7 @@
 
 .analytics-detail-card h3 {
   margin: 0 0 1rem 0;
-  color: #2d3748;
+  color: #000000;
   font-size: 1rem;
 }
 
@@ -307,14 +307,14 @@
 }
 
 .analytics-bar {
-  background: #667eea;
+  background: #CFB991;
   height: 100%;
   border-radius: 4px;
   transition: width 0.5s ease;
 }
 
 .analytics-bar.location-bar {
-  background: #48bb78;
+  background: #CFB991;
 }
 
 .analytics-bar.status-bar {
@@ -327,7 +327,7 @@
 
 .analytics-count {
   font-weight: 600;
-  color: #2d3748;
+  color: #000000;
   text-align: right;
   font-size: 0.875rem;
 }

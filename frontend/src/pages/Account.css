@@ -6,7 +6,7 @@
 .account-container h1 {
   font-size: 2rem;
   margin-bottom: 2rem;
-  color: #2d3748;
+  color: #000000;
 }
 
 .account-card {
@@ -15,6 +15,7 @@
   padding: 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
   margin-bottom: 2rem;
+  border-top: 3px solid #CFB991;
 }
 
 .account-header {
@@ -26,12 +27,12 @@
 
 .account-header h2 {
   margin: 0;
-  color: #2d3748;
+  color: #000000;
 }
 
 .edit-btn {
-  background: #667eea;
-  color: white;
+  background: #CFB991;
+  color: #000000;
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -41,7 +42,7 @@
 }
 
 .edit-btn:hover {
-  background: #5568d3;
+  background: #b8a57d;
   transform: translateY(-2px);
 }
 
@@ -73,7 +74,8 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #CFB991;
+  box-shadow: 0 0 0 3px rgba(207, 185, 145, 0.15);
 }
 
 .form-group input:disabled {
@@ -109,12 +111,12 @@
 }
 
 .save-btn {
-  background: #48bb78;
-  color: white;
+  background: #CFB991;
+  color: #000000;
 }
 
 .save-btn:hover {
-  background: #38a169;
+  background: #b8a57d;
   transform: translateY(-2px);
 }
 
@@ -125,12 +127,12 @@
 }
 
 .success-message {
-  background: #c6f6d5;
-  color: #22543d;
+  background: #f0ead6;
+  color: #000000;
   padding: 1rem;
   border-radius: 8px;
   margin-bottom: 1.5rem;
-  border-left: 4px solid #48bb78;
+  border-left: 4px solid #CFB991;
 }
 
 .error-message {
@@ -144,7 +146,7 @@
 
 .account-stats h2 {
   margin-bottom: 1.5rem;
-  color: #2d3748;
+  color: #000000;
 }
 
 .stats-grid {
@@ -162,6 +164,7 @@
   align-items: center;
   gap: 1rem;
   transition: transform 0.3s ease;
+  border-left: 4px solid #CFB991;
 }
 
 .stat-card:hover {
@@ -184,7 +187,7 @@
   margin: 0;
   font-size: 1.75rem;
   font-weight: 700;
-  color: #2d3748;
+  color: #000000;
 }
 
 @media (max-width: 768px) {

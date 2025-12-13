@@ -6,7 +6,7 @@
 .browse-page h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  color: #2d3748;
+  color: #000000;
 }
 
 .page-description {
@@ -38,11 +38,11 @@
 .search-input:focus,
 .filter-select:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #CFB991;
 }
 
 .refresh-btn {
-  background: #667eea;
+  background: #CFB991;
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
@@ -53,7 +53,7 @@
 }
 
 .refresh-btn:hover {
-  background: #5568d3;
+  background: #b8a57d;
   transform: translateY(-2px);
 }
 
@@ -101,7 +101,7 @@
 
 .item-content h3 {
   margin: 0 0 1rem 0;
-  color: #2d3748;
+  color: #000000;
   font-size: 1.25rem;
 }
 
@@ -153,18 +153,18 @@
 }
 
 .meta-item strong {
-  color: #2d3748;
+  color: #000000;
 }
 
 .status-open {
-  color: #48bb78;
+  color: #CFB991;
   font-weight: 600;
   text-transform: capitalize;
 }
 
 .claim-btn {
   width: 100%;
-  background: #667eea;
+  background: #CFB991;
   color: white;
   border: none;
   padding: 0.75rem;
@@ -175,7 +175,7 @@
 }
 
 .claim-btn:hover {
-  background: #5568d3;
+  background: #b8a57d;
   transform: translateY(-2px);
 }
 
@@ -206,7 +206,7 @@
 
 .loading {
   background: white;
-  color: #667eea;
+  color: #CFB991;
 }
 
 .error-message {

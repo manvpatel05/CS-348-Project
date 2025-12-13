@@ -6,7 +6,7 @@
 .matches-page h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  color: #2d3748;
+  color: #000000;
 }
 
 .matches-header {
@@ -57,7 +57,7 @@
 
 .match-info h3 {
   margin: 0;
-  color: #2d3748;
+  color: #000000;
 }
 
 .match-status-badge {
@@ -118,7 +118,7 @@
 }
 
 .detail-item strong {
-  color: #2d3748;
+  color: #000000;
 }
 
 .item-info-section,
@@ -132,7 +132,7 @@
 .item-info-section h4,
 .contact-info-section h4 {
   margin: 0 0 1rem 0;
-  color: #2d3748;
+  color: #000000;
   font-size: 1rem;
 }
 
@@ -185,12 +185,12 @@
 .contact-name {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #2d3748;
+  color: #000000;
   margin-bottom: 0.25rem;
 }
 
 .contact-username {
-  color: #667eea;
+  color: #CFB991;
   font-size: 0.875rem;
   margin-bottom: 0.75rem;
 }
@@ -199,7 +199,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #667eea;
+  color: #CFB991;
   text-decoration: none;
   font-weight: 500;
   padding: 0.5rem 1rem;
@@ -223,7 +223,7 @@
 }
 
 .match-notes strong {
-  color: #2d3748;
+  color: #000000;
 }
 
 .match-actions {
@@ -244,12 +244,12 @@
 }
 
 .confirm-btn {
-  background: #48bb78;
+  background: #CFB991;
   color: white;
 }
 
 .confirm-btn:hover {
-  background: #38a169;
+  background: #b8a57d;
   transform: translateY(-2px);
 }
 
@@ -284,7 +284,7 @@
 }
 
 .match-final-status strong {
-  color: #2d3748;
+  color: #000000;
   text-transform: capitalize;
 }
 
@@ -298,7 +298,7 @@
 
 .no-matches h3 {
   margin: 0 0 0.5rem 0;
-  color: #2d3748;
+  color: #000000;
 }
 
 .no-matches p {

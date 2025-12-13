@@ -7,8 +7,10 @@ class Item(db.Model):
 
     item_id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(200), nullable=False)
-    type = db.Column(db.String(100), nullable=True)
-    color = db.Column(db.String(50), nullable=True)
+    # Index: Speeds up filtering by item category (Wallet, Phone, Keys, etc.)
+    type = db.Column(db.String(100), nullable=True, index=True)
+    # Index: Speeds up filtering by item color (Black, Blue, Red, etc.)
+    color = db.Column(db.String(50), nullable=True, index=True)
     description = db.Column(db.Text, nullable=True)
     image_url = db.Column(db.String(500), nullable=True)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))

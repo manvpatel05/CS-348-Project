@@ -6,7 +6,7 @@
 .report-container h1 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  color: #2d3748;
+  color: #000000;
 }
 
 .report-type-selector {
@@ -29,14 +29,14 @@
 }
 
 .type-btn:hover {
-  border-color: #667eea;
+  border-color: #CFB991;
   transform: translateY(-2px);
 }
 
 .type-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #CFB991 0%, #b8a57d 100%);
   color: white;
-  border-color: #667eea;
+  border-color: #CFB991;
 }
 
 .report-form {
@@ -60,7 +60,7 @@
 
 .form-section h2 {
   margin: 0 0 1.5rem 0;
-  color: #2d3748;
+  color: #000000;
   font-size: 1.25rem;
 }
 
@@ -97,7 +97,7 @@
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #CFB991;
 }
 
 .form-group textarea {
@@ -141,7 +141,7 @@
 
 .submit-btn {
   width: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #CFB991 0%, #b8a57d 100%);
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -169,7 +169,7 @@
   padding: 1.5rem;
   border-radius: 12px;
   margin-bottom: 2rem;
-  border-left: 4px solid #48bb78;
+  border-left: 4px solid #CFB991;
 }
 
 .success-banner h3 {

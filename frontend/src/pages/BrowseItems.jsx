@@ -3,25 +3,61 @@ import './BrowseItems.css';
 
 function BrowseItems({ type, user }) {
   const [reports, setReports] = useState([]);
-  const [filteredReports, setFilteredReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
   const [filterColor, setFilterColor] = useState('all');
+  const [filterOptions, setFilterOptions] = useState({ types: [], colors: [] });
 
   useEffect(() => {
+    fetchFilterOptions();
     fetchReports();
   }, [type]);
 
+  // Debounce search to avoid too many API calls
   useEffect(() => {
-    applyFilters();
-  }, [reports, searchTerm, filterType, filterColor]);
+    const timer = setTimeout(() => {
+      fetchReports();
+    }, 300); // Wait 300ms after user stops typing
+
+    return () => clearTimeout(timer);
+  }, [searchTerm, filterType, filterColor]);
+
+  const fetchFilterOptions = async () => {
+    try {
+      const response = await fetch(`http://localhost:5001/api/reports/filter-options?type=${type}&status=open`);
+      const data = await response.json();
+
+      if (response.ok) {
+        setFilterOptions(data);
+      }
+    } catch (err) {
+      console.error('Failed to load filter options:', err);
+    }
+  };
 
   const fetchReports = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`http://localhost:5001/api/reports?type=${type}&status=open`);
+
+      // Build URL with SQL filtering parameters
+      const params = new URLSearchParams({
+        type: type,
+        status: 'open'
+      });
+
+      if (searchTerm) {
+        params.append('search', searchTerm);
+      }
+      if (filterType !== 'all') {
+        params.append('item_type', filterType);
+      }
+      if (filterColor !== 'all') {
+        params.append('item_color', filterColor);
+      }
+
+      const response = await fetch(`http://localhost:5001/api/reports?${params.toString()}`);
       const data = await response.json();
 
       if (response.ok) {
@@ -34,31 +70,6 @@ function BrowseItems({ type, user }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const applyFilters = () => {
-    let filtered = [...reports];
-
-    // Search filter
-    if (searchTerm) {
-      filtered = filtered.filter(report =>
-        report.item?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        report.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        report.item?.description?.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-
-    // Type filter
-    if (filterType !== 'all') {
-      filtered = filtered.filter(report => report.item?.type === filterType);
-    }
-
-    // Color filter
-    if (filterColor !== 'all') {
-      filtered = filtered.filter(report => report.item?.color === filterColor);
-    }
-
-    setFilteredReports(filtered);
   };
 
   const handleClaim = async (reportId) => {
@@ -93,10 +104,6 @@ function BrowseItems({ type, user }) {
     }
   };
 
-  // Get unique types and colors for filters
-  const uniqueTypes = [...new Set(reports.map(r => r.item?.type).filter(Boolean))];
-  const uniqueColors = [...new Set(reports.map(r => r.item?.color).filter(Boolean))];
-
   if (loading) {
     return <div className="loading">Loading {type} items...</div>;
   }
@@ -127,7 +134,7 @@ function BrowseItems({ type, user }) {
           className="filter-select"
         >
           <option value="all">All Types</option>
-          {uniqueTypes.map(type => (
+          {filterOptions.types.map(type => (
             <option key={type} value={type}>{type}</option>
           ))}
         </select>
@@ -138,7 +145,7 @@ function BrowseItems({ type, user }) {
           className="filter-select"
         >
           <option value="all">All Colors</option>
-          {uniqueColors.map(color => (
+          {filterOptions.colors.map(color => (
             <option key={color} value={color}>{color}</option>
           ))}
         </select>
@@ -149,16 +156,16 @@ function BrowseItems({ type, user }) {
       </div>
 
       <div className="results-count">
-        Showing {filteredReports.length} of {reports.length} items
+        Showing {reports.length} {reports.length === 1 ? 'item' : 'items'}
       </div>
 
-      {filteredReports.length === 0 ? (
+      {reports.length === 0 ? (
         <div className="no-results">
           <p>No {type} items found matching your criteria.</p>
         </div>
       ) : (
         <div className="items-grid">
-          {filteredReports.map(report => (
+          {reports.map(report => (
             <div key={report.report_id} className="item-card">
               {report.image_url && (
                 <div className="item-image">
