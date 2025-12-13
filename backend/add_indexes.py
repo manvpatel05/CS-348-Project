@@ -1,8 +1,4 @@
 """
-Database Index Migration Script
-================================
-This script adds performance indexes to the existing database.
-
 Indexes Added:
 1. reports.user_id - Speeds up user analytics and "My Reports" filtering
 2. reports.item_id - Optimizes Report-Item JOINs
@@ -11,8 +7,6 @@ Indexes Added:
 5. items.type - Speeds up category filtering
 6. items.color - Speeds up color filtering
 7. idx_reports_user_type_status - Composite index for analytics GROUP BY queries
-
-Run this script to apply indexes to an existing database.
 """
 
 from app import app, db
@@ -102,7 +96,7 @@ def add_indexes():
             db.session.execute(text(f"ANALYZE {table};"))
         db.session.commit()
 
-        print("\n✅ Index migration completed successfully!")
+        print("\nIndex migration completed successfully!")
         print("\nNext steps:")
         print("1. Test your queries to verify performance improvement")
         print("2. Use EXPLAIN ANALYZE to see index usage")
